@@ -1,0 +1,17 @@
+<article class="publication-letter" data-publication-scene="{{ include.scene }}"{% if include.anchor %} id="{{ include.anchor | escape }}"{% endif %} aria-labelledby="{{ include.scene }}-paper-title">
+  <div class="publication-letter__details">
+    {{ include.details }}
+  </div>
+  <button class="publication-letter__preview" type="button" aria-expanded="false" aria-controls="{{ include.scene }}-scene" hidden>
+    <span class="publication-letter__seal" aria-hidden="true">{{ include.seal }}</span>
+    <span class="publication-letter__open">Open scene</span>
+    <span class="publication-letter__close">Close scene</span>
+    <span class="visually-hidden"> for {{ include.label | default: include.seal | escape }}</span>
+  </button>
+  <div class="publication-stage" id="{{ include.scene }}-scene" aria-hidden="true">
+    <figure class="publication-stage__sheet">
+      <figcaption>{{ include.venue | escape }}</figcaption>
+      <canvas width="900" height="520" role="img" aria-label="{{ include.description }}"></canvas>
+    </figure>
+  </div>
+</article>

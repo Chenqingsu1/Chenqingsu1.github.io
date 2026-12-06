@@ -1,0 +1,42 @@
+# OVOW and IROS render their existing envelope cards in publications.html.
+- id: unigarment
+  date: '2026-11-09'
+  title: "UniGarment: Topology-Guided Texture Normalization for Simulation-Ready Garment Digitization"
+  authors: [Junhao Chen, Jing Kong, Mingjin Chen, Boran Zhang, Saining Zhang, Hao Zhao, Ruqi Huang, Fei Ma, Qi Tian]
+  venue: ACM Multimedia 2026
+  oral: true
+  paper_url: https://doi.org/10.1145/3767308.3835607
+  program_url: https://2026.acmmm.org/site/ACMMM2026_Full_Programme.pdf
+  summary: Recovers editable sewing patterns and textures from a single garment photograph to create 3D garments that can be draped in simulation.
+
+- id: ovow
+  date: '2026-09-14'
+
+- id: worldmind
+  date: '2026-08-18'
+  title: "WorldMind: Decoupled Game World Model for State-Aware NPC Behavior"
+  authors: [Zhiyang Deng, Boran Zhang, Danze Chen, Yeying Jin]
+  venue: AAAI 2027
+  paper_url: https://arxiv.org/abs/2608.21439
+  project_url: https://teawhite.cn/WorldMind/
+  summary: Combines scene state estimation, NPC decisions, action control, and video generation in a closed loop for interactive game worlds.
+
+- id: native-4d-renderers
+  date: '2026-07-30'
+  title: "Video Models as Native 4D Renderers: World-Grounded Conditioning from Animated Mesh"
+  authors: [Junhao Chen, Mingjin Chen, Henghaofan Zhang, Minglin Chen, Liaoyuan Fan, Boran Zhang, Saining Zhang, Mingze Sun, Hao Zhao, Ruqi Huang, Zhihao Li, Yufei Wang]
+  venue: arXiv 2026
+  paper_url: https://arxiv.org/abs/2608.00094
+  summary: Uses animated meshes, camera trajectories, and a reference image to guide pretrained video diffusion models when rendering dynamic 4D scenes.
+
+- id: paircoder-plus-plus
+  date: '2026-07-02'
+  title: "PairCoder++: Pair Programming as a Universal Paradigm for Verified Code-Driven Multimodal and Structured-Artifact Generation"
+  authors: [Junhao Chen, Xiang Li, Mingjin Chen, Boran Zhang, Henghaofan Zhang, Yibin Xu, Yuehan Cui, Fangsheng Weng, Fei Ma, Qi Tian, Ruqi Huang, Hao Zhao]
+  venue: arXiv 2026
+  paper_url: https://arxiv.org/abs/2607.01883
+  project_url: https://yisuanwang.github.io/PairCoder/
+  summary: Uses two agents that take turns writing and verifying code to generate multimodal and structured artifacts.
+
+- id: iros
+  date: '2025-10-19'

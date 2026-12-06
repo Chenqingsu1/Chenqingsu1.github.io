@@ -39,6 +39,8 @@
 @import "vendor/font-awesome/brands";
 @import "vendor/magnific-popup/magnific-popup";
 @import "print";
+@import "publication-envelope";
+@import "profile-card";
 
 :root {
     --accent-eccv: #d9480f;
@@ -218,4 +220,141 @@ h1:before, .anchor:before {
 
 .badge--iros {
     background: linear-gradient(135deg, #0f766e 0%, #0ea5a3 100%);
+}
+
+
+.internship-list {
+  list-style: none;
+  padding-left: 0;
+  margin: 0 0 1.5rem;
+
+  > li {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(6rem, 19%, 10.5rem)) minmax(0, 1fr);
+    align-items: start;
+    gap: 0.5rem 1.15rem;
+    padding: 0.75rem 0;
+  }
+
+  > li + li {
+    border-top: 1px solid #e6e9ed;
+  }
+
+  p {
+    margin: 0.16rem 0 0;
+    color: var(--text-muted);
+    font-size: 0.9em;
+  }
+
+  ul {
+    margin: 0.36rem 0 0;
+    padding-left: 1.15rem;
+  }
+
+  &__logo {
+    display: grid;
+    place-items: center;
+    min-height: 2.4rem;
+    padding: 0.36rem;
+    border-radius: 5px;
+  }
+
+  &__logo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  &__logo--synthoid {
+    background: #101923;
+  }
+}
+
+@media (max-width: 575px) {
+  .internship-list > li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .internship-list__logo {
+    width: 9.5rem;
+  }
+}
+
+.plumforge-portal {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 1.15rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.42rem 0.78rem 0.42rem 0.46rem;
+  border: 1px solid #d7c39d;
+  border-radius: 999px;
+  background: linear-gradient(145deg, rgba(255, 253, 249, 0.96), rgba(244, 234, 214, 0.96));
+  box-shadow:
+    0 10px 24px -8px rgba(20, 22, 34, 0.28),
+    0 2px 6px rgba(20, 22, 34, 0.1);
+  color: #14213d !important;
+  text-decoration: none !important;
+  backdrop-filter: blur(8px);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 200ms ease, border-color 200ms ease;
+
+  &:hover {
+    transform: translateY(-3px);
+    border-color: #be123c;
+    box-shadow:
+      0 14px 28px -8px rgba(190, 18, 60, 0.32),
+      0 4px 10px rgba(20, 22, 34, 0.14);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #be123c;
+    outline-offset: 3px;
+  }
+
+  &__logo {
+    display: block;
+    width: 38px;
+    height: 24px;
+    flex: 0 0 auto;
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.08;
+
+    strong {
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #14213d;
+    }
+
+    small {
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      color: #7c5c43;
+    }
+  }
+
+  &__arrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #be123c;
+    transition: transform 180ms ease;
+  }
+
+  &:hover &__arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+@media (max-width: 575px) {
+  .plumforge-portal {
+    right: 0.85rem;
+    bottom: 0.85rem;
+    padding: 0.36rem 0.65rem 0.36rem 0.4rem;
+  }
 }

@@ -7,7 +7,7 @@
 
 # Site Settings
 title                    : "Boran Zhang"
-description              : "Research intern candidate in embodied AI, 3D/4D perception, and world models."
+description              : "First-year M.S. student at USTC interested in LLMs for 4D world modeling and robotics."
 url                      : "https://chenqingsu1.github.io"
 repository               : "Chenqingsu1/Chenqingsu1.github.io"
 google_scholar_stats_use_cdn : true
@@ -25,9 +25,9 @@ baidu_site_verification  :  # get baidu_site_verification from https://ziyuan.ba
 author:
   name             : "Boran Zhang"
   avatar           : "images/giphy.gif"
-  bio              : "Algorithm Research Intern | Embodied AI, 3D/4D Perception, World Models"
-  location         : "Harbin / Beijing, China"
-  employer         : "AIR, Tsinghua University"
+  bio              : "First-year M.S. Student at USTC | LLMs for 4D and Robotics"
+  location         : "Hefei, China"
+  employer         : "USTC"
   pubmed           : 
   googlescholar    :
   email            : "chenqingsui1@gmail.com"

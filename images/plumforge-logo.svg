@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 112" fill="none">
+  <defs>
+    <!-- Warm porcelain-ivory to brushed champagne-gold (for dark sky) -->
+    <linearGradient id="pf-ivory-gold" x1="16" y1="92" x2="164" y2="24" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fffaf2" stop-opacity="0.95"/>
+      <stop offset="52%" stop-color="#f5e3c6"/>
+      <stop offset="100%" stop-color="#d4ad72"/>
+    </linearGradient>
+
+    <!-- Soft translucent echo ridge -->
+    <linearGradient id="pf-mist-stroke" x1="28" y1="96" x2="152" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#f7ebd8" stop-opacity="0.22"/>
+      <stop offset="50%" stop-color="#f2dec0" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#d4ad72" stop-opacity="0.25"/>
+    </linearGradient>
+
+    <!-- Chinese vermilion / cinnabar red (朱砂红) -->
+    <linearGradient id="pf-cinnabar" x1="112" y1="16" x2="136" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="48%" stop-color="#e11d48"/>
+      <stop offset="100%" stop-color="#9f1239"/>
+    </linearGradient>
+
+    <filter id="pf-soft-glow" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#050a14" flood-opacity="0.45"/>
+    </filter>
+  </defs>
+
+  <g filter="url(#pf-soft-glow)">
+    <!-- Primary sculptural stroke: Tianshan snow peak merging into a poised calligraphic plum bough -->
+    <path d="M18,90 C44,78 64,46 82,22 C84.5,18.6 88.2,18.8 90.4,22.4 C101,40 112,56 126,64 C138,71 151,68 164,58 C151,74 134,80 116,72 C102,65.5 92,50 85.8,37.2 C71,59 50,82 18,90 Z"
+          fill="url(#pf-ivory-gold)"/>
+
+    <!-- Secondary mountain ridge & calligraphic negative-space ribbon (飞白余韵) -->
+    <path d="M44,94 C64,86 80,72 95,62 C104,70 115,78 130,82 C140,84.6 150,83.4 160,79 C148,89 133,93 117,88 C106,84.5 98,77.5 92.8,72.2 C79,82.5 62,91.5 44,94 Z"
+          fill="url(#pf-mist-stroke)"/>
+
+    <!-- Delicate forged plum twig extending upward from the peak shoulder -->
+    <path d="M98,42 C107,36 116,32 128,31 C136,30.2 143,27.5 149,23 C143,30.5 135,34.5 125,35.6 C115,36.8 107,40.2 100,45.5 Z"
+          fill="url(#pf-ivory-gold)" opacity="0.9"/>
+
+    <!-- Minimalist 5-petal cinnabar plum blossom (朱砂折梅) — pure negative-space center -->
+    <g transform="translate(122, 33)" fill="url(#pf-cinnabar)">
+      <circle cx="0" cy="-8.2" r="4.8"/>
+      <circle cx="7.8" cy="-2.5" r="4.8"/>
+      <circle cx="4.8" cy="6.6" r="4.8"/>
+      <circle cx="-4.8" cy="6.6" r="4.8"/>
+      <circle cx="-7.8" cy="-2.5" r="4.8"/>
+    </g>
+    <!-- Crisp golden stamen core -->
+    <circle cx="122" cy="33" r="2.2" fill="#fff7e6"/>
+
+    <!-- Single poised crimson bud at the twig tip -->
+    <circle cx="149.5" cy="22.5" r="3.2" fill="url(#pf-cinnabar)"/>
+  </g>
+</svg>

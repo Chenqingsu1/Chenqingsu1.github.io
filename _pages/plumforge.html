@@ -1,0 +1,862 @@
+---
+permalink: /plumforge/
+layout: null
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PlumForge · 天山折梅</title>
+  <meta name="description" content="PlumForge (天山折梅) — Forged in Tianshan snow, building 4D world models and embodied robotics from first principles.">
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/plumforge-logo.svg' | relative_url }}">
+  <style>
+    :root {
+      --ink-bg: #08101c;
+      --ink-surface: rgba(12, 21, 34, 0.78);
+      --ink-border: rgba(244, 232, 220, 0.14);
+      --text-main: #fffaf4;
+      --text-soft: rgba(244, 236, 228, 0.84);
+      --text-muted: rgba(208, 218, 230, 0.68);
+      --plum: #e11d48;
+      --plum-bright: #fb7185;
+      --gold: #f0d3a6;
+      --mountain-filter: saturate(1.06) contrast(1.03) brightness(0.96);
+      --hero-tint: linear-gradient(
+        180deg,
+        rgba(8, 16, 29, 0.52) 0%,
+        rgba(12, 22, 38, 0.22) 34%,
+        rgba(12, 20, 32, 0.08) 62%,
+        rgba(8, 16, 28, 0.72) 90%,
+        #08101c 100%
+      );
+    }
+
+    html[data-atmosphere="dusk"] {
+      --ink-bg: #110b16;
+      --mountain-filter: sepia(0.24) hue-rotate(-24deg) saturate(1.38) contrast(1.06) brightness(0.88);
+      --hero-tint: linear-gradient(
+        180deg,
+        rgba(24, 12, 28, 0.56) 0%,
+        rgba(88, 28, 48, 0.24) 38%,
+        rgba(196, 86, 62, 0.14) 64%,
+        rgba(17, 11, 22, 0.78) 90%,
+        #110b16 100%
+      );
+    }
+
+    html[data-atmosphere="ink"] {
+      --ink-bg: #090c10;
+      --mountain-filter: grayscale(0.92) contrast(1.16) brightness(0.84);
+      --hero-tint: linear-gradient(
+        180deg,
+        rgba(8, 11, 16, 0.62) 0%,
+        rgba(14, 19, 26, 0.28) 38%,
+        rgba(12, 16, 22, 0.12) 64%,
+        rgba(9, 12, 16, 0.8) 90%,
+        #090c10 100%
+      );
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background: var(--ink-bg);
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--ink-bg);
+      color: var(--text-main);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Top Bar */
+    .pf-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1rem clamp(1.1rem, 4vw, 2.5rem);
+      pointer-events: none;
+    }
+
+    .pf-nav > * {
+      pointer-events: auto;
+    }
+
+    .pf-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.46rem 0.9rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 250, 244, 0.22);
+      background: rgba(8, 15, 26, 0.56);
+      backdrop-filter: blur(10px);
+      color: var(--text-main);
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 180ms ease, border-color 180ms ease, transform 180ms ease;
+    }
+
+    .pf-back:hover {
+      background: rgba(16, 28, 44, 0.84);
+      border-color: rgba(240, 211, 166, 0.55);
+      transform: translateX(-2px);
+    }
+
+    .pf-mood-bar {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.22rem;
+      padding: 0.24rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 250, 244, 0.2);
+      background: rgba(8, 15, 26, 0.56);
+      backdrop-filter: blur(10px);
+    }
+
+    .pf-mood-btn {
+      padding: 0.34rem 0.72rem;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: rgba(248, 242, 234, 0.76);
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      transition: background 180ms ease, color 180ms ease;
+    }
+
+    .pf-mood-btn:hover {
+      color: #fff;
+    }
+
+    .pf-mood-btn.is-active {
+      background: rgba(255, 250, 244, 0.94);
+      color: #0b1322;
+    }
+
+    /* Full-Bleed Overlook Hero: Swaying Red Plum Blossoms Above -> Tianshan Snow Peaks Below */
+    .pf-hero {
+      position: relative;
+      height: 100svh;
+      min-height: 640px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background: var(--ink-bg);
+    }
+
+    .pf-mountain-wrap {
+      position: absolute;
+      inset: -3%;
+      z-index: 1;
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    .pf-mountain-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 58%;
+      filter: var(--mountain-filter);
+      transform: scale(1.04);
+      transition: filter 520ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+
+    .pf-hero-tint {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background: var(--hero-tint);
+      pointer-events: none;
+      transition: background 520ms ease;
+    }
+
+    /* Drifting Cloud Veil over the valley */
+    .pf-cloud-veil {
+      position: absolute;
+      left: -10%;
+      right: -10%;
+      bottom: 8%;
+      z-index: 3;
+      height: 30%;
+      background:
+        radial-gradient(ellipse 42% 60% at 28% 60%, rgba(255, 248, 240, 0.16), transparent 72%),
+        radial-gradient(ellipse 48% 65% at 74% 52%, rgba(255, 246, 236, 0.18), transparent 74%);
+      filter: blur(24px);
+      animation: pf-cloud-drift 26s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+
+    /* Foreground Swaying Photorealistic Plum Blossom Canopy */
+    .pf-plum-canopy {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 12;
+      height: 58%;
+      pointer-events: none;
+      overflow: visible;
+    }
+
+    .pf-branch-wrap {
+      position: absolute;
+      top: -6px;
+      will-change: transform;
+      transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .pf-branch-wrap--left {
+      left: -1.5%;
+      width: clamp(340px, 46vw, 660px);
+    }
+
+    .pf-branch-wrap--right {
+      right: -2%;
+      top: -8px;
+      width: clamp(290px, 37vw, 520px);
+    }
+
+    .pf-branch-flip {
+      transform: scaleX(-1);
+      transform-origin: center center;
+    }
+
+    .pf-branch {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+      will-change: transform;
+    }
+
+    .pf-branch--left {
+      transform-origin: 0% 10%;
+      filter: drop-shadow(0 18px 26px rgba(4, 9, 18, 0.58)) contrast(1.04) saturate(1.08);
+      animation: pf-sway-left 7.6s ease-in-out infinite;
+    }
+
+    .pf-branch--right {
+      transform-origin: 0% 10%;
+      filter: drop-shadow(0 14px 22px rgba(4, 9, 18, 0.5)) blur(0.45px) brightness(0.93) saturate(1.05);
+      animation: pf-sway-right 8.8s ease-in-out infinite;
+    }
+
+    /* Snow & Falling Plum Petals Canvas */
+    .pf-particles {
+      position: absolute;
+      inset: 0;
+      z-index: 14;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    /* Center Hero Copy */
+    .pf-hero-content {
+      position: relative;
+      z-index: 16;
+      max-width: 760px;
+      padding: 4.5rem 1.5rem 2.5rem;
+      text-align: center;
+    }
+
+    .pf-logo {
+      display: block;
+      width: clamp(92px, 12vw, 124px);
+      height: auto;
+      margin: 0 auto 0.75rem;
+      filter: drop-shadow(0 10px 26px rgba(4, 9, 18, 0.55));
+      transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1), filter 300ms ease;
+    }
+
+    .pf-logo:hover {
+      transform: translateY(-2px) scale(1.03);
+      filter: drop-shadow(0 14px 32px rgba(225, 29, 72, 0.32));
+    }
+
+    .pf-kicker {
+      margin: 0 0 0.55rem;
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.32em;
+      text-transform: uppercase;
+      color: var(--gold);
+      text-shadow: 0 2px 16px rgba(5, 10, 18, 0.75);
+    }
+
+    .pf-title {
+      margin: 0;
+      font-family: Georgia, "Times New Roman", "Songti SC", serif;
+      font-size: clamp(3.1rem, 7.8vw, 5.65rem);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 0.98;
+      color: #fffaf4;
+      text-shadow:
+        0 14px 40px rgba(4, 9, 18, 0.72),
+        0 2px 10px rgba(4, 9, 18, 0.55);
+    }
+
+    .pf-cn {
+      margin: 0.65rem 0 0;
+      font-family: "Songti SC", "STSong", "Noto Serif SC", Georgia, serif;
+      font-size: clamp(1.15rem, 2.4vw, 1.62rem);
+      font-weight: 500;
+      letter-spacing: 0.56em;
+      padding-left: 0.56em;
+      color: rgba(255, 246, 236, 0.94);
+      text-shadow: 0 4px 20px rgba(4, 9, 18, 0.78);
+    }
+
+    .pf-lead {
+      max-width: 52ch;
+      margin: 1.15rem auto 0;
+      font-size: clamp(0.95rem, 1.55vw, 1.08rem);
+      line-height: 1.72;
+      color: rgba(250, 244, 238, 0.92);
+      text-shadow: 0 2px 16px rgba(4, 9, 18, 0.85);
+    }
+
+    .pf-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.75rem;
+    }
+
+    .pf-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      padding: 0.72rem 1.35rem;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .pf-btn--primary {
+      background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+      color: #fff;
+      box-shadow: 0 12px 28px -6px rgba(225, 29, 72, 0.62);
+    }
+
+    .pf-btn--primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px -6px rgba(225, 29, 72, 0.76);
+    }
+
+    .pf-btn--ghost {
+      border: 1px solid rgba(255, 248, 240, 0.34);
+      background: rgba(8, 15, 26, 0.52);
+      backdrop-filter: blur(10px);
+      color: #fffaf4;
+    }
+
+    .pf-btn--ghost:hover {
+      transform: translateY(-2px);
+      background: rgba(14, 25, 42, 0.78);
+      border-color: rgba(255, 248, 240, 0.62);
+    }
+
+    .pf-scroll-cue {
+      position: absolute;
+      left: 50%;
+      bottom: 1.4rem;
+      z-index: 16;
+      transform: translateX(-50%);
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.35rem;
+      color: rgba(255, 248, 240, 0.82);
+      font-size: 0.72rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      text-shadow: 0 2px 10px rgba(4, 9, 18, 0.8);
+    }
+
+    .pf-scroll-line {
+      width: 1px;
+      height: 26px;
+      background: linear-gradient(180deg, rgba(255, 248, 240, 0.88), transparent);
+      animation: pf-scroll-pulse 2s ease-in-out infinite;
+    }
+
+    /* Below-the-fold Manifesto & Pillars */
+    .pf-main {
+      position: relative;
+      z-index: 18;
+      background: linear-gradient(180deg, var(--ink-bg) 0%, #060b14 100%);
+      padding: clamp(5rem, 9vw, 7rem) clamp(1.25rem, 5vw, 3rem) 4.5rem;
+    }
+
+    .pf-container {
+      max-width: 1020px;
+      margin: 0 auto;
+    }
+
+    .pf-section-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--plum-bright);
+    }
+
+    .pf-section-label::before {
+      content: "";
+      width: 22px;
+      height: 1px;
+      background: var(--plum-bright);
+    }
+
+    .pf-manifesto {
+      display: grid;
+      grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+      gap: clamp(1.5rem, 4vw, 3.5rem);
+      align-items: start;
+      padding-bottom: clamp(2.5rem, 6vw, 4.5rem);
+      border-bottom: 1px solid var(--ink-border);
+    }
+
+    .pf-manifesto h2 {
+      margin: 0;
+      font-family: "Songti SC", "STSong", Georgia, serif;
+      font-size: clamp(1.8rem, 3.4vw, 2.55rem);
+      line-height: 1.28;
+      font-weight: 600;
+      color: #fffaf4;
+    }
+
+    .pf-manifesto p {
+      margin: 0 0 1rem;
+      font-size: 0.98rem;
+      line-height: 1.82;
+      color: var(--text-soft);
+    }
+
+    .pf-manifesto p:last-child {
+      margin-bottom: 0;
+    }
+
+    .pf-pillars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.15rem;
+      margin-top: clamp(2.5rem, 6vw, 4rem);
+    }
+
+    .pf-card {
+      padding: 1.55rem 1.45rem;
+      border-radius: 16px;
+      border: 1px solid var(--ink-border);
+      background: var(--ink-surface);
+      backdrop-filter: blur(10px);
+      transition: transform 200ms ease, border-color 200ms ease;
+    }
+
+    .pf-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    .pf-card__num {
+      display: block;
+      margin-bottom: 0.8rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold);
+    }
+
+    .pf-card h3 {
+      margin: 0 0 0.55rem;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: #fffaf4;
+    }
+
+    .pf-card p {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.68;
+      color: var(--text-muted);
+    }
+
+    .pf-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: clamp(3rem, 6vw, 4.5rem);
+      padding-top: 1.6rem;
+      border-top: 1px solid var(--ink-border);
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .pf-footer a {
+      color: var(--gold);
+      text-decoration: none;
+    }
+
+    .pf-footer a:hover {
+      text-decoration: underline;
+    }
+
+    @keyframes pf-sway-left {
+      0%, 100% { transform: rotate(-1.1deg) translate3d(0, 0, 0); }
+      38% { transform: rotate(1.7deg) translate3d(3px, 4px, 0); }
+      70% { transform: rotate(0.4deg) translate3d(1px, 2px, 0); }
+    }
+
+    @keyframes pf-sway-right {
+      0%, 100% { transform: rotate(-1.2deg) translate3d(0, 0, 0); }
+      45% { transform: rotate(1.8deg) translate3d(2px, 4px, 0); }
+      75% { transform: rotate(0.3deg) translate3d(1px, 1px, 0); }
+    }
+
+    @keyframes pf-cloud-drift {
+      0% { transform: translateX(-3%) translateY(0); }
+      100% { transform: translateX(4%) translateY(-8px); }
+    }
+
+    @keyframes pf-scroll-pulse {
+      0%, 100% { opacity: 0.38; transform: scaleY(0.85); }
+      50% { opacity: 1; transform: scaleY(1); }
+    }
+
+    @media (max-width: 820px) {
+      .pf-manifesto,
+      .pf-pillars {
+        grid-template-columns: 1fr;
+      }
+
+      .pf-branch-wrap--left {
+        width: 260px;
+      }
+
+      .pf-branch-wrap--right {
+        width: 205px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .pf-branch--left,
+      .pf-branch--right,
+      .pf-twig-sway,
+      .pf-cloud-veil,
+      .pf-scroll-line {
+        animation: none !important;
+      }
+
+      .pf-mountain-img {
+        transition: none;
+        transform: scale(1.02) !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="pf-nav">
+    <a class="pf-back" href="{{ '/' | relative_url }}">
+      <span aria-hidden="true">←</span>
+      <span>Boran Zhang</span>
+    </a>
+
+    <div class="pf-mood-bar" role="group" aria-label="Tianshan atmosphere">
+      <button type="button" class="pf-mood-btn is-active" data-mood="dawn">晨雪 Dawn</button>
+      <button type="button" class="pf-mood-btn" data-mood="dusk">暮霞 Dusk</button>
+      <button type="button" class="pf-mood-btn" data-mood="ink">水墨 Ink</button>
+    </div>
+  </header>
+
+  <section class="pf-hero" aria-label="PlumForge Tianshan Overlook">
+    <!-- Elevated overlook onto Mount Tianshan snow peaks and sea of clouds -->
+    <div class="pf-mountain-wrap" aria-hidden="true">
+      <img
+        class="pf-mountain-img"
+        id="pf-mountain-img"
+        src="{{ '/images/tianshan-summit.jpg' | relative_url }}"
+        alt=""
+      >
+    </div>
+    <div class="pf-hero-tint" aria-hidden="true"></div>
+    <div class="pf-cloud-veil" aria-hidden="true"></div>
+
+    <!-- Top-down foreground: photorealistic crimson plum blossoms swaying in the snow -->
+    <div class="pf-plum-canopy" aria-hidden="true">
+      <div class="pf-branch-wrap pf-branch-wrap--left" id="pf-branch-left">
+        <img
+          class="pf-branch pf-branch--left"
+          src="{{ '/images/plum-branch.webp' | relative_url }}"
+          alt=""
+        >
+      </div>
+      <div class="pf-branch-wrap pf-branch-wrap--right" id="pf-branch-right">
+        <div class="pf-branch-flip">
+          <img
+            class="pf-branch pf-branch--right"
+            src="{{ '/images/plum-branch.webp' | relative_url }}"
+            alt=""
+          >
+        </div>
+      </div>
+    </div>
+
+    <canvas class="pf-particles" id="pf-particles" aria-hidden="true"></canvas>
+
+    <div class="pf-hero-content">
+      <img
+        class="pf-logo"
+        src="{{ '/images/plumforge-logo.svg' | relative_url }}"
+        alt="PlumForge emblem"
+        width="120"
+        height="75"
+      >
+      <p class="pf-kicker">Tianshan · Embodied AI &amp; 4D Worlds</p>
+      <h1 class="pf-title">PlumForge</h1>
+      <p class="pf-cn">天山折梅</p>
+      <p class="pf-lead">
+        Forged in Tianshan snow, built for the physical world. Turning monocular vision into interactive 4D worlds and generalizable robotic skill.
+      </p>
+      <div class="pf-hero-actions">
+        <a class="pf-btn pf-btn--primary" href="#vision">Explore Vision</a>
+        <a class="pf-btn pf-btn--ghost" href="mailto:{{ site.author.email }}">Connect with Founder</a>
+      </div>
+    </div>
+
+    <a class="pf-scroll-cue" href="#vision" aria-label="Scroll to vision">
+      <span>俯瞰天山 · Descend</span>
+      <span class="pf-scroll-line" aria-hidden="true"></span>
+    </a>
+  </section>
+
+  <main class="pf-main" id="vision">
+    <div class="pf-container">
+      <span class="pf-section-label">Philosophy · 缘起</span>
+      <div class="pf-manifesto">
+        <h2>雪覆天山，折梅铸器。<br>Plucking a crimson blossom above Mount Tianshan.</h2>
+        <div>
+          <p>
+            <strong>天山折梅 (PlumForge)</strong> draws from a classic Eastern ideal: distilling boundless physical complexity into fluid, adaptive, and effortless mastery.
+          </p>
+          <p>
+            Like vivid red plum blossoms swaying in the snow above Tianshan's sea of clouds, we believe lasting intelligence is forged at the frontier—where 4D world modeling, physical simulation, and embodied robotics converge.
+          </p>
+        </div>
+      </div>
+
+      <div class="pf-pillars">
+        <article class="pf-card">
+          <span class="pf-card__num">01 / WORLD MODELING</span>
+          <h3>Physical 4D Worlds</h3>
+          <p>Reconstructing dynamic objects, geometry, and motion from everyday video into simulation-ready 4D worlds that obey real physics.</p>
+        </article>
+        <article class="pf-card">
+          <span class="pf-card__num">02 / EMBODIED SKILL</span>
+          <h3>Dexterous Robotics</h3>
+          <p>Connecting LLM reasoning with fine-grained spatial priors so embodied agents can perceive, plan, and manipulate in unstructured environments.</p>
+        </article>
+        <article class="pf-card">
+          <span class="pf-card__num">03 / CRAFT</span>
+          <h3>First-Principles Engineering</h3>
+          <p>Focused, research-driven systems—built cleanly from the ground up and validated on real physical benchmarks.</p>
+        </article>
+      </div>
+
+      <footer class="pf-footer">
+        <span>PlumForge · 天山折梅 — Initiated by <strong>{{ site.author.name }}</strong></span>
+        <span>
+          <a href="{{ '/' | relative_url }}">Return to Homepage</a>
+          &nbsp;·&nbsp;
+          <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        </span>
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      var reducedMotion =
+        window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Atmosphere switcher (晨雪 Dawn / 暮霞 Dusk / 水墨 Ink)
+      var moodButtons = Array.prototype.slice.call(
+        document.querySelectorAll("[data-mood]")
+      );
+      moodButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var mood = btn.getAttribute("data-mood");
+          if (mood === "dawn") {
+            root.removeAttribute("data-atmosphere");
+          } else {
+            root.setAttribute("data-atmosphere", mood);
+          }
+          moodButtons.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+          });
+        });
+      });
+
+      // Layered depth parallax: foreground plum branches shift more than distant Tianshan peaks
+      var mtnImg = document.getElementById("pf-mountain-img");
+      var branchL = document.getElementById("pf-branch-left");
+      var branchR = document.getElementById("pf-branch-right");
+      if (!reducedMotion && mtnImg) {
+        var tx = 0, ty = 0, cx = 0, cy = 0;
+        window.addEventListener("pointermove", function (e) {
+          if (e.pointerType && e.pointerType !== "mouse") return;
+          tx = (e.clientX / window.innerWidth - 0.5) * 2;
+          ty = (e.clientY / window.innerHeight - 0.5) * 2;
+        });
+
+        function tick() {
+          cx += (tx - cx) * 0.05;
+          cy += (ty - cy) * 0.05;
+          mtnImg.style.transform =
+            "scale(1.05) translate3d(" + (-cx * 10).toFixed(2) + "px," + (-cy * 6).toFixed(2) + "px,0)";
+          if (branchL) {
+            branchL.style.transform =
+              "translate3d(" + (-cx * 18).toFixed(2) + "px," + (-cy * 10).toFixed(2) + "px,0)";
+          }
+          if (branchR) {
+            branchR.style.transform =
+              "translate3d(" + (-cx * 14).toFixed(2) + "px," + (-cy * 8).toFixed(2) + "px,0)";
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Drifting mountain snow & vivid falling plum petals
+      var canvas = document.getElementById("pf-particles");
+      if (!canvas || reducedMotion) return;
+      var ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      var width = 0;
+      var height = 0;
+      var particles = [];
+
+      function resize() {
+        var dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth;
+        height = canvas.clientHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function createParticle(randomY) {
+        var isPetal = Math.random() < 0.28;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -14,
+          r: isPetal ? 3.8 + Math.random() * 3.2 : 1.2 + Math.random() * 2.1,
+          vx: -0.45 - Math.random() * 0.75,
+          vy: isPetal ? 0.65 + Math.random() * 0.75 : 0.45 + Math.random() * 0.65,
+          angle: Math.random() * Math.PI * 2,
+          spin: (Math.random() - 0.5) * 0.036,
+          sway: Math.random() * Math.PI * 2,
+          isPetal: isPetal,
+          alpha: isPetal ? 0.74 + Math.random() * 0.24 : 0.42 + Math.random() * 0.48
+        };
+      }
+
+      function initParticles() {
+        resize();
+        particles = [];
+        var count = Math.min(82, Math.max(38, Math.floor(width / 18)));
+        for (var i = 0; i < count; i++) {
+          particles.push(createParticle(true));
+        }
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        for (var i = 0; i < particles.length; i++) {
+          var p = particles[i];
+          p.sway += 0.018;
+          p.x += p.vx + Math.sin(p.sway) * 0.45;
+          p.y += p.vy;
+          p.angle += p.spin;
+
+          if (p.y > height + 18 || p.x < -24) {
+            particles[i] = createParticle(false);
+            particles[i].x = Math.random() * (width + 140);
+            continue;
+          }
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.angle);
+          if (p.isPetal) {
+            var grad = ctx.createRadialGradient(-p.r * 0.25, -p.r * 0.2, 0.4, 0, 0, p.r * 1.2);
+            grad.addColorStop(0, "rgba(255, 138, 162," + p.alpha.toFixed(2) + ")");
+            grad.addColorStop(0.55, "rgba(225, 29, 72," + p.alpha.toFixed(2) + ")");
+            grad.addColorStop(1, "rgba(136, 19, 55," + (p.alpha * 0.85).toFixed(2) + ")");
+            ctx.fillStyle = grad;
+            ctx.beginPath();
+            ctx.moveTo(0, -p.r * 0.8);
+            ctx.bezierCurveTo(p.r * 1.1, -p.r * 0.55, p.r * 0.95, p.r * 0.75, 0, p.r * 0.85);
+            ctx.bezierCurveTo(-p.r * 0.95, p.r * 0.75, -p.r * 1.1, -p.r * 0.55, 0, -p.r * 0.8);
+            ctx.fill();
+          } else {
+            var sgrad = ctx.createRadialGradient(0, 0, 0, 0, 0, p.r * 1.6);
+            sgrad.addColorStop(0, "rgba(255, 253, 250," + p.alpha.toFixed(2) + ")");
+            sgrad.addColorStop(0.6, "rgba(245, 250, 255," + (p.alpha * 0.45).toFixed(2) + ")");
+            sgrad.addColorStop(1, "rgba(245, 250, 255, 0)");
+            ctx.fillStyle = sgrad;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.r * 1.6, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+        requestAnimationFrame(draw);
+      }
+
+      initParticles();
+      window.addEventListener("resize", initParticles);
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>

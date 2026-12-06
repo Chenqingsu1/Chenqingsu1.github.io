@@ -1,0 +1,76 @@
+{% assign ovow_venue = 'ECCV 2026' %}
+{% assign iros_venue = 'IROS 2025' %}
+
+{% capture ovow_details %}
+  <span class="venue-chip venue-chip--eccv">{{ ovow_venue | escape }}</span>
+  <h2 class="paper-title-display" id="ovow-paper-title">One Video, One World: Turning Monocular Video into Physical 4D Scenes</h2>
+  <p class="publication-letter__authors">Junhao Chen<sup>*</sup>, <strong>Boran Zhang</strong><sup>*</sup>, Mingjin Chen, Henghaofan Zhang, Saining Zhang, Congcong Zhu, Hao Zhao, Ruqi Huang, Zhihao Li, Yufei Wang</p>
+  <p><small>* Equal contribution.</small></p>
+  <p>OVOW reconstructs individual objects and their motion from a single video, producing a 4D mesh scene ready for physics simulation.</p>
+  <p class="publication-letter__links">
+    <a href="https://arxiv.org/abs/2606.31388">Paper</a>
+    <a href="https://onevideooneworld.github.io/">Project &amp; demos</a>
+    <a href="https://github.com/SparcAI-Inc/OVOW">Code</a>
+  </p>
+{% endcapture %}
+
+{% capture iros_details %}
+  <div class="publication-letter__venue">
+    <span class="venue-chip venue-chip--iros">{{ iros_venue | escape }}</span>
+    <span class="status-chip status-chip--oral">Oral</span>
+  </div>
+  <h2 class="paper-title-display" id="iros-paper-title">Delving into Mapping Uncertainty for Mapless Trajectory Prediction</h2>
+  <p class="publication-letter__authors">Zongzheng Zhang, Xuchong Qiu, <strong>Boran Zhang</strong>, Guantian Zheng, Xunjiang Gu, Guoxuan Chi, Huan-ang Gao, Leichen Wang, Ziming Liu, Xinrun Li, Igor Gilitschenski, Hongyang Li, Hang Zhao, Hao Zhao</p>
+  <p>This work uses covariance to model uncertainty in online maps and predicts the ego vehicle’s motion to decide when that uncertainty should inform trajectory prediction. It reports up to a 23.6% improvement over the prior method on nuScenes. I contributed experiments, implementation, and visualization.</p>
+  <p class="publication-letter__links">
+    <a href="https://arxiv.org/abs/2507.18498">Paper</a>
+    <a href="https://ethan-zheng136.github.io/Dev-Unc/">Project</a>
+    <a href="https://github.com/Ethan-Zheng136/Map-Uncertainty-for-Trajectory-Prediction">Code</a>
+    <a href="{{ '/images/paper1.png' | relative_url }}">Figure</a>
+  </p>
+{% endcapture %}
+
+{% assign ordered_papers = site.data.publications | sort: 'date' | reverse %}
+<div class="publication-list">
+  {% for paper in ordered_papers %}
+    {% case paper.id %}
+    {% when 'ovow' %}
+      {% include publication-envelope.html scene="ovow" seal="OVOW" venue=ovow_venue description="An illustrated black dragon rises from the paper and breathes fire toward a stone castle." details=ovow_details %}
+    {% when 'iros' %}
+      {% include publication-envelope.html scene="iros" seal="IROS" venue=iros_venue description="In daylight, an online map rises as layered paper. Covariance ellipses follow the road, and a forecast of the ego vehicle’s motion gates how their uncertainty informs predicted trajectories." details=iros_details %}
+    {% else %}
+      {% capture paper_details %}
+      <div class="publication-letter__venue">
+        <span class="venue-chip">{{ paper.venue | escape }}</span>
+        {% if paper.oral %}<span class="status-chip status-chip--oral">Oral</span>{% endif %}
+      </div>
+      <h2 class="paper-title-display" id="{{ paper.id }}-paper-title">{{ paper.title | escape }}</h2>
+      <p class="publication-letter__authors">
+        {%- for author in paper.authors -%}
+          {%- if forloop.index0 > 0 %}, {% endif -%}
+          {%- if author == site.author.name -%}
+            <strong>{{ author | escape }}</strong>
+          {%- else -%}
+            {{ author | escape }}
+          {%- endif -%}
+        {%- endfor -%}
+      </p>
+      <p>{{ paper.summary | escape }}</p>
+      <p class="publication-letter__links">
+        <a href="{{ paper.paper_url | escape }}">Paper</a>
+        {% if paper.project_url %}<a href="{{ paper.project_url | escape }}">Project</a>{% endif %}
+        {% if paper.program_url %}<a href="{{ paper.program_url | escape }}">Conference program</a>{% endif %}
+      </p>
+      {% endcapture %}
+      {% if paper.id == 'worldmind' %}
+        {% include publication-envelope.html scene="worldmind" anchor=paper.id seal="WM" label="WorldMind" venue=paper.venue description="An original sentinel watches an explorer, dashes when the explorer is far away, and sends a pulse when they are nearby. Each response updates the scene." details=paper_details %}
+      {% else %}
+        <article class="publication-letter" id="{{ paper.id }}" aria-labelledby="{{ paper.id }}-paper-title">
+          <div class="publication-letter__details">{{ paper_details }}</div>
+        </article>
+      {% endif %}
+    {% endcase %}
+  {% endfor %}
+</div>
+
+<script src="{{ '/assets/js/publication-popups.js' | relative_url }}" defer></script>
